@@ -1,0 +1,16 @@
+{
+	"name": "Payment_transactions_R",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "onprem2adf_ls",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MySqlTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "`payment_transactions`"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

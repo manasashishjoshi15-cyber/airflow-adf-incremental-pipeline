@@ -1,0 +1,63 @@
+{
+	"name": "Raw2Bronze_pl",
+	"properties": {
+		"activities": [
+			{
+				"name": "onprem2adls",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "onprem2adls_pl",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"startdate": {
+							"value": "@pipeline().parameters.startdate",
+							"type": "Expression"
+						},
+						"enddate": {
+							"value": "@pipeline().parameters.enddate",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "rawfact2adls",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "rawfact2adls_pl",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"parameters": {
+			"startdate": {
+				"type": "string"
+			},
+			"enddate": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "main"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-11-23T15:26:58Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

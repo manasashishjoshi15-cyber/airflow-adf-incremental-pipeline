@@ -1,0 +1,16 @@
+{
+	"name": "fintech-proj-adf",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "6558f1df-964b-4077-be66-f78ca918944a",
+		"tenantId": "fa7a724a-5df7-478d-ab0f-2c07822d1575"
+	}
+}

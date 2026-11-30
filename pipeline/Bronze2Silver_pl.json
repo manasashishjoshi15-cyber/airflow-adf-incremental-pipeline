@@ -1,0 +1,73 @@
+{
+	"name": "Bronze2Silver_pl",
+	"properties": {
+		"activities": [
+			{
+				"name": "AccountsNotebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/manasj15@outlook.com/Accounts_Transformation_prod"
+				},
+				"linkedServiceName": {
+					"referenceName": "databricks2adf_ls",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "MerchantsNotebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/manasj15@outlook.com/Merchants_Transformation_prod"
+				},
+				"linkedServiceName": {
+					"referenceName": "databricks2adf_ls",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "PaymentTransactionsNoteboook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/manasj15@outlook.com/payment_transactions_Transformation_prod"
+				},
+				"linkedServiceName": {
+					"referenceName": "databricks2adf_ls",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "main"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-11-15T11:21:11Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

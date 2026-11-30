@@ -1,0 +1,140 @@
+{
+	"name": "main_pl",
+	"properties": {
+		"activities": [
+			{
+				"name": "RowCount",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "MySqlSource",
+						"query": {
+							"value": "SELECT count(*) as row_count\nFROM payment_transactions\nWHERE last_updated_date >= '@{formatDateTime(pipeline().parameters.startdate, 'yyyy-MM-dd HH:mm:ss')}' and last_updated_date < '@{formatDateTime(pipeline().parameters.enddate, 'yyyy-MM-dd HH:mm:ss')}'",
+							"type": "Expression"
+						}
+					},
+					"dataset": {
+						"referenceName": "Payment_transactions_R",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "If Condition1",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "RowCount",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@greater(activity('RowCount').output.firstRow.row_count,0)",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "R2B",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "Raw2Bronze_pl",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
+									"startdate": {
+										"value": "@pipeline().parameters.startdate",
+										"type": "Expression"
+									},
+									"enddate": {
+										"value": "@pipeline().parameters.enddate",
+										"type": "Expression"
+									}
+								}
+							}
+						},
+						{
+							"name": "B2S",
+							"type": "ExecutePipeline",
+							"dependsOn": [
+								{
+									"activity": "R2B",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "Bronze2Silver_pl",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
+							}
+						},
+						{
+							"name": "S2G",
+							"type": "ExecutePipeline",
+							"dependsOn": [
+								{
+									"activity": "B2S",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "Silver2Gold_pl",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
+							}
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"startdate": {
+				"type": "string"
+			},
+			"enddate": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "main"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-11-26T06:40:57Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

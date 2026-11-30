@@ -1,0 +1,12 @@
+{
+	"name": "integrationRuntime1",
+	"properties": {
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/9a18b3e0-688c-4d61-8ae9-7e9c8ef3418a/resourcegroups/mde-proj-rg/providers/Microsoft.DataFactory/factories/denis-proj-adf/integrationruntimes/denisintegrationRuntime",
+				"authorizationType": "Rbac"
+			}
+		}
+	}
+}
