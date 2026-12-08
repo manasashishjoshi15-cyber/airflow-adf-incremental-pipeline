@@ -15,7 +15,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/manasj15@outlook.com/Gold_Transforamtion_prod"
+					"notebookPath": "/Users/manasj15@outlook.com/airflow-adf-incremental-pipeline/databricks/Gold_Transforamtion_prod"
 				},
 				"linkedServiceName": {
 					"referenceName": "databricks2adf_ls",

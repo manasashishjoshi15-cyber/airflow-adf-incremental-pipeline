@@ -15,7 +15,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/manasj15@outlook.com/Accounts_Transformation_prod"
+					"notebookPath": "/Users/manasj15@outlook.com/airflow-adf-incremental-pipeline/databricks/Accounts_Transformation_prod"
 				},
 				"linkedServiceName": {
 					"referenceName": "databricks2adf_ls",
@@ -35,7 +35,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/manasj15@outlook.com/Merchants_Transformation_prod"
+					"notebookPath": "/Users/manasj15@outlook.com/airflow-adf-incremental-pipeline/databricks/Merchants_Transformation_prod"
 				},
 				"linkedServiceName": {
 					"referenceName": "databricks2adf_ls",
@@ -55,7 +55,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/manasj15@outlook.com/payment_transactions_Transformation_prod"
+					"notebookPath": "/Users/manasj15@outlook.com/airflow-adf-incremental-pipeline/databricks/payment_transactions_Transformation_prod"
 				},
 				"linkedServiceName": {
 					"referenceName": "databricks2adf_ls",
