@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "fintech-proj-adf"
+		},
+		"adls2adf_ls_accountKey": {
+			"value": ""
+		},
+		"databricks2adf_ls_accessToken": {
+			"value": ""
+		},
+		"adls2adf_ls_properties_typeProperties_url": {
+			"value": "https://fintechprojadls.dfs.core.windows.net/"
+		},
+		"akv2adf_ls_properties_typeProperties_baseUrl": {
+			"value": "https://fintechkeyvault.vault.azure.net/"
+		},
+		"databricks2adf_ls_properties_typeProperties_existingClusterId": {
+			"value": "1113-141248-92znewt7"
+		},
+		"onprem2adf_ls_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"onprem2adf_ls_properties_typeProperties_database": {
+			"value": "fintech_db"
+		},
+		"onprem2adf_ls_properties_typeProperties_username": {
+			"value": "root"
+		},
+		"integrationRuntime1_properties_typeProperties_linkedInfo_resourceId": {
+			"value": "/subscriptions/9a18b3e0-688c-4d61-8ae9-7e9c8ef3418a/resourcegroups/mde-proj-rg/providers/Microsoft.DataFactory/factories/denis-proj-adf/integrationruntimes/denisintegrationRuntime"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
